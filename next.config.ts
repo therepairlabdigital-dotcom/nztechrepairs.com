@@ -15,6 +15,13 @@ const nextConfig: NextConfig = {
     // Only local images are used; modern formats keep pages light on mobile.
     formats: ["image/avif", "image/webp"],
   },
+  // URLs from the old WordPress site that are still indexed.
+  async redirects() {
+    return [
+      { source: "/about-us", destination: "/about", permanent: true },
+      { source: "/contact-us", destination: "/contact", permanent: true },
+    ];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
