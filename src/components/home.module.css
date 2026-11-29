@@ -126,7 +126,7 @@
 .guaranteeGrid {
   margin-top: 40px;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: 26px;
 }
 
@@ -201,7 +201,7 @@
 .serviceGrid {
   margin-top: 64px;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
   gap: 30px;
 }
 
@@ -304,7 +304,7 @@
 .whyParas { margin-top: 28px; max-width: 720px; display: grid; gap: 20px; }
 .whyParas p { font-size: 19px; line-height: 1.8; color: var(--text-body); }
 
-.whyList { margin-top: 30px; max-width: 720px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; list-style: none; }
+.whyList { margin-top: 30px; max-width: 720px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 14px; list-style: none; }
 .whyList li { display: flex; gap: 12px; font-size: 18px; line-height: 1.6; color: var(--text-body); }
 .whyList svg { flex-shrink: 0; margin-top: 3px; color: var(--accent); }
 
@@ -321,7 +321,7 @@
 .statCard strong { display: block; font-family: var(--font-heading); font-size: 30px; font-weight: 600; line-height: 1; color: var(--accent); }
 .statCard span { display: block; margin-top: 14px; font-size: 16px; font-weight: 500; color: var(--text); }
 
-.featureGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+.featureGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 20px; }
 
 .featureCard {
   border-radius: var(--radius);
@@ -366,7 +366,7 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  min-width: 220px;
+  min-width: min(220px, 100%);
   min-height: 56px;
   border-radius: var(--radius-btn);
   background: #0b0b0c;
@@ -386,7 +386,7 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  min-width: 240px;
+  min-width: min(240px, 100%);
   min-height: 56px;
   border-radius: var(--radius-btn);
   background: transparent;
@@ -409,11 +409,11 @@
 }
 
 @media (max-width: 1024px) {
-  .heroGrid { grid-template-columns: 1fr; gap: 40px; }
+  .heroGrid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .heroPhone { max-width: 260px; }
-  .whyIntroGrid { grid-template-columns: 1fr; gap: 44px; }
-  .whyGrid { grid-template-columns: 1fr; gap: 44px; }
-  .step { grid-template-columns: 1fr; }
+  .whyIntroGrid { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+  .whyGrid { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+  .step { grid-template-columns: minmax(0, 1fr); }
   .stepReverse .stepMedia { order: 0; }
   .stepMedia { min-height: 300px; }
   .stepBody { padding: 36px 32px 40px; }
