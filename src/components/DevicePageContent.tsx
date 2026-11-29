@@ -6,21 +6,21 @@ import Footer from '@/components/Footer';
 import JsonLd from '@/components/JsonLd';
 import HeroBackdrop from '@/components/HeroBackdrop';
 import { CheckList, Crumbs, FaqList, FinalCta, TrustBand } from '@/components/LocalBits';
-import { deviceRepairs, relatedModels, type DeviceModel } from '@/lib/devices';
+import { ageNote, compareModels, deviceRepairs, lineupPeers, relatedModels, tierFaq, type DeviceModel } from '@/lib/devices';
 import { deviceImage } from '@/lib/imagery';
 import { deviceSchema } from '@/lib/schema';
 import { site } from '@/lib/site';
 import styles from './local.module.css';
 
 export function deviceIntro(model: DeviceModel) {
-  return `${model.name} repair in Warkworth — screen, battery, charging port and water damage, done on our own bench with quality parts and a 3-month warranty.`;
+  return `${model.name} (${model.year}) repair in Warkworth — ${model.display} screen, battery, ${model.connector} port${model.glassBack ? ', back glass' : ''} and water damage, fixed in-house with a 3-month warranty.`;
 }
 
 export default function DevicePageContent({ model }: { model: DeviceModel }) {
   const repairs = deviceRepairs(model);
   const related = relatedModels(model);
 
-  const faqs = [
+  const generalFaqs = [
     {
       q: `How long does a ${model.name} screen repair take?`,
       a: `Most ${model.name} screen and battery repairs are done in about 30 minutes while you wait. If we need to order a part in, we will tell you up front rather than keeping your phone for days.`,
@@ -29,6 +29,9 @@ export default function DevicePageContent({ model }: { model: DeviceModel }) {
       q: `Do you have ${model.name} parts in stock?`,
       a: `We keep the common parts for popular models on the shelf. Ring ${site.phone} with your model before you drive in and we will confirm stock — especially worth doing if you are coming from out of town.`,
     },
+  ];
+
+  const specificFaqs = [
     {
       q: `Is it worth repairing a ${model.name} from ${model.year}?`,
       a:
@@ -43,11 +46,19 @@ export default function DevicePageContent({ model }: { model: DeviceModel }) {
           ? `Yes. The Face ID array is transferred from your original screen onto the replacement — that is the step cheap repairs skip, and it is why Face ID stops working after them.`
           : `Yes. Your original Touch ID button is paired to the logic board and cannot be replaced with a generic one, so we always preserve and refit the original.`,
     },
-    {
-      q: `What is the warranty on a ${model.name} repair?`,
-      a: 'Every repair carries a 3-month warranty covering both the part and the workmanship. Accidental damage after the repair is not covered, but a faulty part is.',
-    },
+    tierFaq(model),
   ];
+
+  // Two of the three general questions, chosen per model so sibling pages differ.
+  const warrantyFaq = {
+    q: `What is the warranty on a ${model.name} repair?`,
+    a: 'Every repair carries a 3-month warranty covering both the part and the workmanship. Accidental damage after the repair is not covered, but a faulty part is.',
+  };
+  const pool = [...generalFaqs, warrantyFaq];
+  const start = [...model.slug].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 0) % pool.length;
+  const faqs = [...specificFaqs, pool[start], pool[(start + 1) % pool.length]];
+  const peers = lineupPeers(model);
+  const sameYear = peers.every((p) => p.year === model.year);
 
   return (
     <>
@@ -114,11 +125,33 @@ export default function DevicePageContent({ model }: { model: DeviceModel }) {
             </h2>
             <div className={styles.prose} style={{ maxWidth: '78ch' }}>
               <p>
-                Every iPhone generation repairs a little differently, and knowing the difference is what separates a repair
-                that lasts from one that fails in a month. Here is what is specific to this model:
+                {ageNote(model)} Here is what is specific to this model:
               </p>
             </div>
             <CheckList items={model.quirks} />
+          </div>
+        </section>
+
+        <section className="section" style={{ paddingTop: 0 }}>
+          <div className="container">
+            <h2 className={styles.blockTitle}>
+              {sameYear ? <>The <em>{model.name}</em> vs the rest of the {model.year} line-up</> : <>How the <em>{model.name}</em> compares</>}
+            </h2>
+            <div className={styles.prose} style={{ maxWidth: '78ch' }}>
+              <p>
+                {sameYear
+                  ? `Not sure which ${model.year} iPhone you have? Check Settings → General → About. Here is how this one differs from its siblings — and why it matters for the repair.`
+                  : `The ${model.name} was the only iPhone in its release window, so here is how it compares with the models either side of it.`}
+              </p>
+            </div>
+            <div className={styles.cardGrid3}>
+              {peers.map((peer) => (
+                <article key={peer.slug} className={styles.infoCard}>
+                  <h3>vs <Link href={peer.href}>{peer.name}</Link></h3>
+                  {compareModels(model, peer).map((line, i) => <p key={line} style={i ? { marginTop: 10 } : undefined}>{line}</p>)}
+                </article>
+              ))}
+            </div>
           </div>
         </section>
 

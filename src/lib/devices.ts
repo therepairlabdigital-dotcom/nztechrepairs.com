@@ -288,3 +288,107 @@ export function deviceRepairs(model: DeviceModel) {
 
   return repairs;
 }
+
+/* ---------- Per-model differentiation (all derived from the hardware rows above) ---------- */
+
+const CURRENT_YEAR = 2026;
+
+export type Tier = 'mini' | 'SE' | 'e' | 'standard' | 'Pro' | 'Air' | 'Plus' | 'Pro Max' | 'Max';
+
+export function tierOf(model: DeviceModel): Tier {
+  const n = model.name;
+  if (/Pro Max$/.test(n)) return 'Pro Max';
+  if (/ Max$/.test(n)) return 'Max';
+  if (/ Plus$/.test(n)) return 'Plus';
+  if (/ Pro$/.test(n)) return 'Pro';
+  if (/ mini$/.test(n)) return 'mini';
+  if (/ SE /.test(n)) return 'SE';
+  if (/ Air$/.test(n)) return 'Air';
+  if (/\de$/.test(n)) return 'e';
+  return 'standard';
+}
+
+const SIZE: Record<Tier, number> = { mini: 0, SE: 0, e: 1, standard: 1, Pro: 1, Air: 2, Plus: 2, Max: 2, 'Pro Max': 2 };
+const isPro = (m: DeviceModel) => /Pro/.test(m.name);
+
+/** Same-year models; if a model stood alone that year, its nearest neighbours either side. */
+export function lineupPeers(model: DeviceModel): DeviceModel[] {
+  const same = deviceModels.filter((m) => m.year === model.year && m.slug !== model.slug);
+  if (same.length) return same;
+  const older = [...deviceModels].reverse().find((m) => m.year < model.year);
+  const newer = deviceModels.find((m) => m.year > model.year);
+  return [older, newer].filter((m): m is DeviceModel => Boolean(m));
+}
+
+/** Concrete hardware differences between two models, phrased from `model`'s side. */
+export function compareModels(model: DeviceModel, other: DeviceModel): string[] {
+  const out: string[] = [];
+  const a = model.name;
+  const b = other.name;
+  if (model.display !== other.display)
+    out.push(`${a} has an ${model.display} screen; the ${b} uses ${other.display}, so the replacement panels are different parts at different prices.`);
+  if (model.biometric !== other.biometric)
+    out.push(`${a} unlocks with ${model.biometric}, the ${b} with ${other.biometric} — which changes what has to be preserved during a screen repair.`);
+  if (model.connector !== other.connector)
+    out.push(`${a} charges over ${model.connector}, the ${b} over ${other.connector}.`);
+  if (model.glassBack !== other.glassBack)
+    out.push(
+      model.glassBack
+        ? `${a} has a glass back (wireless charging, and back-glass repair is possible); the ${b} is aluminium-backed.`
+        : `${a} has an aluminium back, so there is no back-glass repair; the ${b} has a glass back.`,
+    );
+  const sa = SIZE[tierOf(model)];
+  const sb = SIZE[tierOf(other)];
+  if (sa !== sb) {
+    // The Air trades battery for thinness, so only the panel size comparison holds for it.
+    const parts = tierOf(model) === 'Air' || tierOf(other) === 'Air' ? 'panel' : 'panel and battery';
+    out.push(
+      sa < sb
+        ? `${a} is the smaller phone — a smaller ${parts} than the ${b}.`
+        : `${a} is the larger phone — a bigger, costlier ${parts} than the ${b}.`,
+    );
+  }
+  if (isPro(model) !== isPro(other) && model.year >= 2019)
+    out.push(
+      isPro(model)
+        ? `As a Pro, the ${a} carries the triple rear camera array under its own cover glass, which the ${b} does not.`
+        : `The ${b} is a Pro with a triple rear camera array; the ${a} has the simpler dual or single camera setup.`,
+    );
+  if (!out.length)
+    out.push(
+      `${a} and ${b} share the same core hardware (${model.display}, ${model.biometric}, ${model.connector}), but their screens and batteries are not interchangeable — tell us the exact model when you call so we quote the right part.`,
+    );
+  return out;
+}
+
+/** What we typically see on a phone of this age. */
+export function ageNote(model: DeviceModel): string {
+  const age = CURRENT_YEAR - model.year;
+  const when = age <= 0 ? 'this year' : age === 1 ? 'last year' : `${age} years ago`;
+  if (age <= 1)
+    return `The ${model.name} came out ${when}, so most of what we see is accident damage — a drop onto a hard surface or a pocket-to-pavement crack — rather than wear. If it is still under Apple's warranty or AppleCare, check that first; if not, a local repair is quicker and usually cheaper.`;
+  if (age <= 3)
+    return `The ${model.name} came out ${when}. At this age batteries start losing capacity noticeably, charging ports collect enough lint to stop a cable seating, and screens are still the number-one repair. Parts supply is strong.`;
+  if (age <= 6)
+    return `The ${model.name} came out ${when}. Most of these have been through several hundred charge cycles, so a battery replacement makes a big difference, and worn charging ports are common. A repair keeps it running well for a few more years.`;
+  return `The ${model.name} came out ${when}. A phone this old almost always needs a battery, and parts are less plentiful than for newer models — we confirm stock before you come in. Still, a screen or battery costs a small fraction of a new handset.`;
+}
+
+/** One question specific to this model's size/tier. */
+export function tierFaq(model: DeviceModel): { q: string; a: string } {
+  const t = tierOf(model);
+  const n = model.name;
+  if (t === 'mini')
+    return { q: `Why does my ${n} battery run out so fast?`, a: `The mini has a small battery to fit its compact body, so normal wear shows sooner than on full-size models. If battery health is under about 80% in Settings, a replacement restores a full day for most people.` };
+  if (t === 'Plus' || t === 'Max' || t === 'Pro Max')
+    return { q: `Is a ${n} screen more expensive to replace?`, a: `Yes — it is one of the larger panels in its generation, so the part costs more than on the smaller models. That is why we confirm it is the screen, not the board or a connector, before quoting.` };
+  if (t === 'Pro')
+    return { q: `Can you fix the camera glass on a ${n}?`, a: `Yes. The rear camera lenses sit under their own cover glass, which can crack on its own after a drop. We replace the lens glass separately where the camera module itself is undamaged.` };
+  if (t === 'SE')
+    return { q: `Is the ${n} cheap to repair?`, a: `It is one of the most affordable iPhones to fix — an LCD panel, a Home button with Touch ID, and a compact, well-understood design. Most screen and battery jobs are done while you wait.` };
+  if (t === 'Air')
+    return { q: `Is the ${n} harder to repair?`, a: `It needs more care: the chassis is extremely thin, so there is very little room inside. It is a job for an experienced technician with the right tools, which is exactly the work we do on our own bench.` };
+  return model.glassBack
+    ? { q: `Can you replace the cracked back of a ${n}?`, a: `Yes. We replace the rear glass and check wireless charging works afterwards. Back-glass cracks spread, so it is worth doing before it starts flaking.` }
+    : { q: `My ${n} frame is bent — can it be fixed?`, a: `Often, yes. A bent aluminium frame stresses the screen and can stop it sitting flush. We assess whether it can be straightened safely or whether a housing replacement makes more sense.` };
+}
