@@ -15,10 +15,11 @@ import styles from '@/components/local.module.css';
 export const metadata: Metadata = {
   title: 'iPhone Repair by Model | Warkworth | NZ Tech Repairs',
   description:
-    'Find your iPhone model for repair details — screen, battery, charging port and back glass. Every model from iPhone 7 to the current generation, repaired in Warkworth with a 3-month warranty.',
+    'Screen, battery, charging port and back glass repair for every iPhone from the iPhone 7 to the latest model, in Warkworth with a 3-month warranty.',
   keywords: ['iphone repair warkworth', 'iphone screen replacement', 'iphone battery replacement', 'iphone model repair'],
   alternates: { canonical: '/iphone-models' },
   openGraph: {
+    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'NZ Tech Repairs — phone & computer repair in Warkworth' }],
     title: 'iPhone Repair by Model | NZ Tech Repairs',
     description: 'Screen, battery, charging port and back glass repair for every iPhone model, in Warkworth.',
     url: `${site.url}/iphone-models`,

@@ -34,9 +34,9 @@ const faqs = [
 ];
 
 export const metadata: Metadata = {
-  title: 'Drone Repair Warkworth | DJI Gimbal, Camera & Crash Damage | NZ Tech Repairs',
+  title: 'Drone Repair Warkworth | DJI Gimbal, Camera & Crashes',
   description:
-    'Drone repair in Warkworth for DJI and other consumer drones — gimbal faults, camera damage, cracked arms, water damage and charging problems. Free assessment, 3-month warranty.',
+    'DJI and consumer drone repair in Warkworth — gimbal faults, camera damage, cracked arms, water damage and charging. Free assessment, 3-month warranty.',
   keywords: ['drone repair warkworth', 'dji drone repair nz', 'drone gimbal repair', 'mavic repair', 'drone crash repair'],
   alternates: { canonical: '/drone-repair-warkworth' },
   openGraph: {

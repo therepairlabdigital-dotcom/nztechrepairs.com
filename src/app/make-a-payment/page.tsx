@@ -34,9 +34,9 @@ const faqs = [
 ];
 
 export const metadata: Metadata = {
-  title: 'Payments | How to Pay for Your Repair | NZ Tech Repairs Warkworth',
+  title: 'How to Pay for Your Repair | NZ Tech Repairs',
   description:
-    'How payment works at NZ Tech Repairs in Warkworth — free assessment, a fixed quote before work, and payment on collection. Card, EFTPOS, cash, business invoicing and instalment options.',
+    'How payment works at NZ Tech Repairs, Warkworth — free assessment, fixed quote before work, pay on collection. Card, EFTPOS, cash or invoice.',
   keywords: ['nz tech repairs payment', 'phone repair payment options warkworth', 'pay for repair', 'repair invoice warkworth'],
   alternates: { canonical: '/make-a-payment' },
   openGraph: {

@@ -34,9 +34,9 @@ const faqs = [
 ];
 
 export const metadata: Metadata = {
-  title: 'Business Device Repair Warkworth | Laptops, Tills & Phones | NZ Tech Repairs',
+  title: 'Business Device Repair Warkworth | Laptops & Phones',
   description:
-    'Business device repair in Warkworth — staff laptops, MacBooks, till iPads and work phones. Priority turnaround on anything you are trading on, invoicing available, 3-month warranty.',
+    'Business laptop, MacBook, till iPad and work phone repair in Warkworth. Priority turnaround, invoicing available and a 3-month warranty.',
   keywords: ['business computer repair warkworth', 'business laptop repair', 'commercial device repair rodney', 'till ipad repair', 'business it support warkworth'],
   alternates: { canonical: '/business-device-repair-warkworth' },
   openGraph: {

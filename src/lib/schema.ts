@@ -1,6 +1,6 @@
 import type { DeviceModel } from '@/lib/devices';
 import type { Location } from '@/lib/locations';
-import type { MatrixPage } from '@/lib/matrix';
+import { matrixFaqs, type MatrixPage } from '@/lib/matrix';
 import { site } from '@/lib/site';
 
 /** The LocalBusiness node every page points its provider/areaServed at. */
@@ -86,7 +86,7 @@ export function matrixSchema(page: MatrixPage) {
       { name: page.suburb, item: `${site.url}${page.location.href}` },
       { name: page.service.shortName, item: `${site.url}${page.href}` },
     ]),
-    faqSchema(page.service.faqs),
+    faqSchema(matrixFaqs(page)),
   ];
 }
 

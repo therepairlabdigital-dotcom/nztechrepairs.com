@@ -32,17 +32,19 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   alternates: { canonical: '/' },
   verification: { google: 'BM6HRSVGVWQgKGdxizQdVwOt92moalZkTy6ggMRRJz4' },
-  title: 'NZ Tech Repairs | Warkworth Mobile Phone & PC Repair Specialists',
-  description: 'Fast, professional repair services for iPhones, iPads, MacBooks, Apple Watches, laptops, and TVs in Warkworth. 30-minute average turnaround and a 3-month repair warranty.',
+  title: 'NZ Tech Repairs | Phone & Computer Repair in Warkworth',
+  description: 'Phone, iPad, MacBook, laptop and TV repair in Warkworth. Most repairs done in about 30 minutes, with a free quote and a 3-month warranty.',
   keywords: 'phone repair warkworth, ipad repair, macbook repair warkworth, computer repair, screen replacement warkworth, data recovery nz, tv repair, nz tech repairs, the grange warkworth',
   openGraph: {
-    title: 'NZ Tech Repairs | Warkworth Mobile Phone & PC Repair Specialists',
-    description: 'Fast, professional repair services for iPhones, iPads, MacBooks, Apple Watches, Laptops, and TVs in Warkworth. 30-minute average turnaround, 3-month warranty.',
+    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'NZ Tech Repairs — phone & computer repair in Warkworth' }],
+    title: 'NZ Tech Repairs | Phone & Computer Repair in Warkworth',
+    description: 'Phone, iPad, MacBook, laptop and TV repair in Warkworth. Most repairs done in about 30 minutes, with a 3-month warranty.',
     url: 'https://nztechrepairs.com/',
     siteName: 'NZ Tech Repairs',
     locale: 'en_NZ',
     type: 'website',
-  }
+  },
+  twitter: { card: 'summary_large_image' },
 };
 
 export default function RootLayout({

@@ -60,7 +60,7 @@ const allFaqs = GROUPS.flatMap((group) => group.faqs);
 export const metadata: Metadata = {
   title: 'FAQs | Repair Questions Answered | NZ Tech Repairs Warkworth',
   description:
-    'Answers to the questions we get asked most — turnaround times, warranty, data safety, water damage, parts quality, payment and what we repair. NZ Tech Repairs, Warkworth.',
+    'Answers to our most-asked questions — turnaround, warranty, data safety, water damage, parts, payment and what we repair. NZ Tech Repairs, Warkworth.',
   keywords: ['phone repair faq', 'how long does phone repair take', 'phone repair warranty nz', 'will i lose my data phone repair', 'nz tech repairs questions'],
   alternates: { canonical: '/faqs' },
   openGraph: {

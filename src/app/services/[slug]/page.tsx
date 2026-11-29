@@ -1,3 +1,4 @@
+import { fitDesc, fitTitle } from '@/lib/seo';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -8,6 +9,9 @@ import ServiceIcon from '@/components/ServiceIcon';
 import { getService, allParamSlugs, baseSlugFromParam, servicePath, type Service } from '@/lib/services';
 import { site } from '@/lib/site';
 import styles from '../services.module.css';
+import localStyles from '@/components/local.module.css';
+import { PinIcon } from '@/components/Icons';
+import { matrixForService } from '@/lib/matrix';
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -20,13 +24,13 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const s = getService(baseSlugFromParam(slug));
   if (!s) return { title: 'Service not found | NZ Tech Repairs' };
   return {
-    title: s.metaTitle,
-    description: s.metaDescription,
+    title: fitTitle(s.metaTitle),
+    description: fitDesc(s.metaDescription),
     keywords: s.keywords,
     alternates: { canonical: servicePath(s.slug) },
     openGraph: {
-      title: s.metaTitle,
-      description: s.metaDescription,
+      title: fitTitle(s.metaTitle),
+      description: fitDesc(s.metaDescription),
       url: `${site.url}${servicePath(s.slug)}`,
       siteName: site.name,
       images: [s.image],
@@ -55,7 +59,7 @@ export default async function ServicePage({ params }: Params) {
       '@type': 'Service',
       name: s.name,
       serviceType: s.name,
-      description: s.metaDescription,
+      description: fitDesc(s.metaDescription),
       url: `${site.url}${servicePath(s.slug)}`,
       provider: {
         '@type': 'LocalBusiness',
@@ -195,6 +199,27 @@ export default async function ServicePage({ params }: Params) {
             </div>
           </div>
         </section>
+
+        {/* Hub -> suburb pages */}
+        {matrixForService(s.slug).length > 0 && (
+          <section className="section" style={{ paddingTop: 0 }}>
+            <div className="container">
+              <h2 className={styles.blockTitle}>{s.shortName} across Rodney &amp; the Hibiscus Coast</h2>
+              <p style={{ maxWidth: 720, marginBottom: 24 }}>
+                Every job is done here in Warkworth, and customers drive in from all over the district. Pick your area for
+                drive times, parking and local details.
+              </p>
+              <div className={localStyles.chips}>
+                {matrixForService(s.slug).map((m) => (
+                  <Link key={m.slug} href={m.href} className={localStyles.chip}>
+                    <PinIcon size={15} />
+                    {s.shortName} in {m.suburb}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* Related */}
         {related.length > 0 && (

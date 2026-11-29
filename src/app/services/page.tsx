@@ -8,12 +8,13 @@ import { site } from '@/lib/site';
 import styles from './services.module.css';
 
 export const metadata: Metadata = {
-  title: 'Repair Services Warkworth | Phone, Computer & TV Repair | NZ Tech Repairs',
+  title: 'Repair Services Warkworth | Phone, Computer & TV Repair',
   description:
-    'All the repairs we offer in Warkworth — iPhone, Samsung, iPad, MacBook, laptop, TV, Apple Watch, data recovery, battery and screen replacement, unlocking and accessories.',
+    'Every repair we offer in Warkworth — iPhone, Samsung, iPad, MacBook, laptop, TV, Apple Watch, data recovery and unlocking. Quote first, 3-month warranty.',
   keywords: ['phone repair warkworth', 'computer repair warkworth', 'tv repair near me', 'screen replacement warkworth', 'repair services warkworth'],
   alternates: { canonical: '/services' },
   openGraph: {
+    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'NZ Tech Repairs — phone & computer repair in Warkworth' }],
     title: 'Repair Services in Warkworth | NZ Tech Repairs',
     description: 'Phone, tablet, computer, TV and data repair services in Warkworth, New Zealand.',
     url: `${site.url}/services`,

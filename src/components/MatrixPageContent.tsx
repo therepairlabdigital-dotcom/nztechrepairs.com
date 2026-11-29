@@ -9,7 +9,7 @@ import HeroBackdrop from '@/components/HeroBackdrop';
 import { PinIcon } from '@/components/Icons';
 import { CheckList, Crumbs, FaqList, FinalCta, TravelCard, TrustBand } from '@/components/LocalBits';
 import { serviceImage } from '@/lib/imagery';
-import { siblingServices, siblingSuburbs, type MatrixPage } from '@/lib/matrix';
+import { matrixFaqs, matrixFixes, siblingServices, siblingSuburbs, type MatrixPage } from '@/lib/matrix';
 import { matrixSchema } from '@/lib/schema';
 import { servicePath } from '@/lib/services';
 import { site } from '@/lib/site';
@@ -82,13 +82,16 @@ export default function MatrixPageContent({ page }: { page: MatrixPage }) {
                   {service.shortName} for <em>{suburb}</em>
                 </h2>
                 <div className={styles.prose}>
-                  {service.intro.map((paragraph) => (
-                    <p key={paragraph}>{paragraph}</p>
-                  ))}
+                  <p>{service.intro[0]}</p>
+                  <p>
+                    {suburb} customers get the same bench, parts and warranty as our Warkworth walk-ins. For the full
+                    breakdown of faults we fix and how the repair works, see our{' '}
+                    <Link href={servicePath(service.slug)}>{service.name} in Warkworth</Link> page.
+                  </p>
                 </div>
 
-                <h3 className={styles.subTitle}>What we cover</h3>
-                <CheckList items={service.fixes} />
+                <h3 className={styles.subTitle}>Common {service.shortName.toLowerCase()} jobs from {suburb}</h3>
+                <CheckList items={matrixFixes(page)} />
 
                 <p className={styles.note}>{location.localNote}</p>
               </div>
@@ -114,7 +117,7 @@ export default function MatrixPageContent({ page }: { page: MatrixPage }) {
               </h2>
             </div>
             <div style={{ display: 'flex', justifyContent: 'center' }}>
-              <FaqList faqs={service.faqs} />
+              <FaqList faqs={matrixFaqs(page)} />
             </div>
           </div>
         </section>

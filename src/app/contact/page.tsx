@@ -6,12 +6,13 @@ import Contact from '@/components/Contact';
 import { site } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Contact NZ Tech Repairs | Warkworth Repair Shop | 027-827-0002',
+  title: 'Contact NZ Tech Repairs | Warkworth | 027-827-0002',
   description:
-    'Contact NZ Tech Repairs in Warkworth — call 027-827-0002, email us, or visit 8/9 Fairwater Road. No appointment needed. Open Mon–Fri 9–6, Sat–Sun 10–5.',
+    'Call 027-827-0002, email, or visit us at 8/9 Fairwater Road, Warkworth. No appointment needed. Open Mon–Fri 9–6, Sat–Sun 10–5.',
   keywords: ['contact nz tech repairs', 'phone repair warkworth contact', 'repair shop warkworth', 'nz tech repairs phone number'],
   alternates: { canonical: '/contact' },
   openGraph: {
+    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'NZ Tech Repairs — phone & computer repair in Warkworth' }],
     title: 'Contact NZ Tech Repairs | Warkworth',
     description: 'Call, email or visit our Warkworth repair shop. No appointment needed.',
     url: `${site.url}/contact`,

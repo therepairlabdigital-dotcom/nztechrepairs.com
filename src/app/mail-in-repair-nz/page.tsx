@@ -34,9 +34,9 @@ const faqs = [
 ];
 
 export const metadata: Metadata = {
-  title: 'Mail-In Repair NZ | Post Your Phone or Laptop to Us | NZ Tech Repairs',
+  title: 'Mail-In Repair NZ | Post Your Phone or Laptop to Us',
   description:
-    'Too far to drive? Post your phone, tablet or laptop to our Warkworth workshop from anywhere in New Zealand. Free assessment, a quote before any work, and a 3-month warranty.',
+    'Post your phone, tablet or laptop to our Warkworth workshop from anywhere in NZ. Free assessment, a quote before any work, and a 3-month warranty.',
   keywords: ['mail in phone repair nz', 'send phone for repair', 'postal repair service nz', 'mail in laptop repair', 'phone repair by post'],
   alternates: { canonical: '/mail-in-repair-nz' },
   openGraph: {

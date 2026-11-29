@@ -34,9 +34,9 @@ const faqs = [
 ];
 
 export const metadata: Metadata = {
-  title: 'Book a Repair | Warkworth Phone & Computer Repair | NZ Tech Repairs',
+  title: 'Book a Repair | Warkworth Phone & Computer Repair',
   description:
-    'Book a repair at NZ Tech Repairs in Warkworth, or just walk in. Tell us your model and fault and we will confirm the part is in stock — most repairs done in about 30 minutes.',
+    'Book a repair at NZ Tech Repairs in Warkworth, or just walk in. Tell us your model and fault — most repairs are done in about 30 minutes.',
   keywords: ['book phone repair warkworth', 'repair appointment warkworth', 'phone repair booking nz', 'walk in phone repair', 'device repair warkworth'],
   alternates: { canonical: '/book-a-repair' },
   openGraph: {

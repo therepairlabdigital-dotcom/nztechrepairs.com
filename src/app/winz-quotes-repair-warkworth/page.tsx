@@ -34,9 +34,9 @@ const faqs = [
 ];
 
 export const metadata: Metadata = {
-  title: 'WINZ Repair Quotes Warkworth | Free Written Quotes | NZ Tech Repairs',
+  title: 'WINZ Repair Quotes Warkworth | Free Written Quotes',
   description:
-    'Free written repair quotes for Work and Income (WINZ) in Warkworth. Same-day quotes on phones, laptops and tablets, laid out the way WINZ asks for, with no obligation.',
+    'Free written repair quotes for Work and Income (WINZ) in Warkworth. Same-day quotes on phones, laptops and tablets, laid out the way WINZ asks.',
   keywords: ['winz quote warkworth', 'winz phone repair quote', 'work and income repair quote', 'free repair quote warkworth', 'winz laptop repair'],
   alternates: { canonical: '/winz-quotes-repair-warkworth' },
   openGraph: {

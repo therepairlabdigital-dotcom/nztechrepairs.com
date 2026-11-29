@@ -34,9 +34,9 @@ const faqs = [
 ];
 
 export const metadata: Metadata = {
-  title: 'Second-Hand Phones Warkworth | Refurbished iPhones & Android | NZ Tech Repairs',
+  title: 'Second-Hand Phones Warkworth | Refurbished iPhones',
   description:
-    'Buy a quality second-hand phone in Warkworth. Checked, reset and refurbished by our own technicians, with a 3-month warranty — not a car-park marketplace gamble.',
+    'Quality second-hand phones in Warkworth — checked, reset and refurbished by our own technicians, with a 3-month warranty.',
   keywords: ['second hand phones warkworth', 'refurbished iphone nz', 'used phones warkworth', 'cheap phones rodney', 'buy used phone warkworth'],
   alternates: { canonical: '/buy-second-hand-phones-warkworth' },
   openGraph: {

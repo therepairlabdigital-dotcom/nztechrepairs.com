@@ -1,4 +1,5 @@
 import { matrixLocations, type Location } from '@/lib/locations';
+import { fitDesc, fitTitle } from '@/lib/seo';
 import { services, type Service } from '@/lib/services';
 
 /**
@@ -36,8 +37,8 @@ function build(): MatrixPage[] {
         service,
         location,
         suburb: location.name,
-        metaTitle: `${service.shortName} in ${location.name} | NZ Tech Repairs`,
-        metaDescription: `${service.name} for ${location.name} — ${location.driveTime} from our Warkworth workshop. ${service.metaDescription.split('.')[0].replace(/^[^—]*— /, '')}. 3-month warranty.`,
+        metaTitle: fitTitle(`${service.shortName} in ${location.name} | NZ Tech Repairs`),
+        metaDescription: matrixDescription(service, location),
       });
     }
   }
@@ -65,4 +66,53 @@ export function siblingServices(page: MatrixPage, limit = 8) {
   return matrixPages
     .filter((entry) => entry.location.key === page.location.key && entry.slug !== page.slug)
     .slice(0, limit);
+}
+
+/** Lead with the suburb + drive time; keep the service detail only if it fits. */
+function matrixDescription(service: Service, location: { name: string; driveTime: string }): string {
+  const lead = `${service.name} for ${location.name} — ${location.driveTime} from our Warkworth workshop.`;
+  const detail = service.metaDescription.split('.')[0].replace(/^[^—]*— /, '');
+  const full = `${lead} ${detail}. 3-month warranty.`;
+  return full.length <= 160 ? full : fitDesc(`${lead} Free quote and a 3-month warranty.`);
+}
+
+/* ---------- Per-suburb variation (keeps suburb pages from duplicating the service hub) ---------- */
+
+function seed(text: string): number {
+  let h = 0;
+  for (const ch of text) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return h;
+}
+
+/** A stable, suburb-dependent window onto a list, so sibling pages surface different items. */
+function rotate<T>(items: T[], count: number, key: string): T[] {
+  if (items.length <= count) return items;
+  const start = seed(key) % items.length;
+  return Array.from({ length: count }, (_, i) => items[(start + i) % items.length]);
+}
+
+export function matrixFixes(page: MatrixPage): string[] {
+  return rotate(page.service.fixes, 5, page.location.key);
+}
+
+/** Suburb-specific questions first (drive, parking, mail-in), then two rotated service questions. */
+export function matrixFaqs(page: MatrixPage): { q: string; a: string }[] {
+  const { service, location, suburb } = page;
+  return [
+    {
+      q: `How far is NZ Tech Repairs from ${suburb}?`,
+      a: `Our workshop at 8/9 Fairwater Road, Warkworth is ${location.driveTime} from ${suburb}. ${location.travel}`,
+    },
+    { q: `Is there parking when I come in from ${suburb}?`, a: location.parking },
+    {
+      q: `Can I send my device from ${suburb} instead of driving in?`,
+      a: `Yes. Our mail-in repair service works from anywhere in New Zealand: we assess your device free, quote before any work, and every ${service.shortName.toLowerCase()} job carries the same 3-month warranty.`,
+    },
+    ...rotate(service.faqs, 2, location.key),
+  ];
+}
+
+/** Every suburb page for one service — the hub page links down to these. */
+export function matrixForService(serviceSlug: string): MatrixPage[] {
+  return matrixPages.filter((p) => p.service.slug === serviceSlug);
 }

@@ -12,12 +12,13 @@ import { site } from '@/lib/site';
 import styles from '@/components/local.module.css';
 
 export const metadata: Metadata = {
-  title: 'Service Areas | Phone & Computer Repair Across Rodney | NZ Tech Repairs',
+  title: 'Service Areas | Phone & Computer Repair Across Rodney',
   description:
-    'We repair phones, tablets, laptops and TVs for Warkworth, Matakana, Snells Beach, Wellsford, Mangawhai, Orewa, Silverdale, Whangaparaoa and the wider Rodney district.',
+    'Phone, tablet, laptop and TV repair for Warkworth, Matakana, Snells Beach, Wellsford, Mangawhai, Orewa, Silverdale and the wider Rodney district.',
   keywords: ['phone repair rodney', 'computer repair warkworth', 'device repair matakana', 'phone repair wellsford', 'repair shop hibiscus coast'],
   alternates: { canonical: '/service-areas' },
   openGraph: {
+    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'NZ Tech Repairs — phone & computer repair in Warkworth' }],
     title: 'Service Areas | NZ Tech Repairs',
     description: 'Device repair across Warkworth, the Matakana Coast, northern Rodney and the Hibiscus Coast.',
     url: `${site.url}/service-areas`,

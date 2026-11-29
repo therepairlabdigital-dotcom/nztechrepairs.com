@@ -50,7 +50,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form className={styles.form} onSubmit={onSubmit} noValidate>
+    <form className={styles.form} onSubmit={onSubmit}>
       <div className={styles.row}>
         <div className={styles.field}>
           <label htmlFor="cf-name">Name <span className={styles.req}>*</span></label>

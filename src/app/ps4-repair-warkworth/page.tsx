@@ -34,9 +34,9 @@ const faqs = [
 ];
 
 export const metadata: Metadata = {
-  title: 'PS4 Repair Warkworth | Overheating, HDMI & Disc Drive | NZ Tech Repairs',
+  title: 'PS4 Repair Warkworth | Overheating, HDMI & Disc Drive',
   description:
-    'PlayStation 4 repair in Warkworth — loud fans and overheating, HDMI port replacement, disc drive faults, power problems and controller drift. 3-month warranty on every repair.',
+    'PS4 repair in Warkworth — loud fans and overheating, HDMI port replacement, disc drive and power faults, controller drift. 3-month warranty.',
   keywords: ['ps4 repair warkworth', 'ps4 loud fan fix', 'ps4 hdmi port repair', 'ps4 not turning on', 'playstation repair rodney'],
   alternates: { canonical: '/ps4-repair-warkworth' },
   openGraph: {

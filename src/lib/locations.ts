@@ -1,3 +1,4 @@
+import { fitDesc, fitTitle } from '@/lib/seo';
 /**
  * Suburb / town data for the local-SEO location pages.
  *
@@ -456,8 +457,8 @@ export const locations: Location[] = rows.map((row) => ({
   href: page(row.key),
   key: row.key,
   name: row.name,
-  metaTitle: `Phone & Computer Repair ${row.name} | NZ Tech Repairs`,
-  metaDescription: `Device repair for ${row.name} — phone screens, batteries, laptops, MacBooks, TVs and data recovery. ${row.driveTime.charAt(0).toUpperCase() + row.driveTime.slice(1)} from our Warkworth workshop, with a 3-month warranty.`,
+  metaTitle: fitTitle(`Phone & Computer Repair ${row.name} | NZ Tech Repairs`),
+  metaDescription: fitDesc(`Phone, laptop, MacBook & TV repair for ${row.name} — ${row.driveTime} from our Warkworth workshop. Free quotes and a 3-month warranty.`),
   eyebrow: row.eyebrow ?? row.name.toUpperCase(),
   headline: `Phone & Device Repair in ${row.name}`,
   description: row.description,

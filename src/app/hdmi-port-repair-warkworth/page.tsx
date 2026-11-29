@@ -34,9 +34,9 @@ const faqs = [
 ];
 
 export const metadata: Metadata = {
-  title: 'HDMI Port Repair Warkworth | PS5, PS4, Xbox & Laptops | NZ Tech Repairs',
+  title: 'HDMI Port Repair Warkworth | PS5, PS4, Xbox & Laptops',
   description:
-    'HDMI port replacement in Warkworth for PS5, PS4, Xbox, laptops and TVs. Console on but no picture? That is the port — micro-soldering done in-house with a 3-month warranty.',
+    'HDMI port replacement in Warkworth for PS5, PS4, Xbox, laptops and TVs. On but no picture? Micro-soldered in-house with a 3-month warranty.',
   keywords: ['hdmi port repair warkworth', 'ps5 hdmi port replacement', 'ps4 no display fix', 'xbox hdmi repair', 'console no picture'],
   alternates: { canonical: '/hdmi-port-repair-warkworth' },
   openGraph: {

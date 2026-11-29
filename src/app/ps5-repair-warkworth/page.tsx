@@ -34,9 +34,9 @@ const faqs = [
 ];
 
 export const metadata: Metadata = {
-  title: 'PS5 Repair Warkworth | HDMI Port, Overheating & Disc Drive | NZ Tech Repairs',
+  title: 'PS5 Repair Warkworth | HDMI Port, Overheating & Disc',
   description:
-    'PlayStation 5 repair in Warkworth — HDMI port replacement, overheating and fan noise, disc drive faults and controller stick drift. Board-level work with a 3-month warranty.',
+    'PS5 repair in Warkworth — HDMI port replacement, overheating and fan noise, disc drive faults and stick drift. Board-level work, 3-month warranty.',
   keywords: ['ps5 repair warkworth', 'playstation 5 hdmi port repair', 'ps5 overheating fix', 'ps5 no display', 'dualsense drift repair'],
   alternates: { canonical: '/ps5-repair-warkworth' },
   openGraph: {

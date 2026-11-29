@@ -34,9 +34,9 @@ const faqs = [
 ];
 
 export const metadata: Metadata = {
-  title: 'Student & School Device Repair Warkworth | Laptops & iPads | NZ Tech Repairs',
+  title: 'Student Laptop & iPad Repair Warkworth',
   description:
-    'Student laptop, Chromebook and iPad repair in Warkworth. Cracked screens, dead batteries, broken hinges and charging faults fixed fast — usually same day, with a 3-month warranty.',
+    'Student laptop, Chromebook and iPad repair in Warkworth. Cracked screens, batteries, hinges and charging faults — usually same day, 3-month warranty.',
   keywords: ['student laptop repair warkworth', 'school chromebook repair', 'school ipad repair', 'cracked chromebook screen', 'student device repair rodney'],
   alternates: { canonical: '/student-device-repair-warkworth' },
   openGraph: {

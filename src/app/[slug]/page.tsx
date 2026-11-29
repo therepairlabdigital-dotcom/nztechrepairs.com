@@ -1,3 +1,4 @@
+import { fitDesc, fitTitle } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import DevicePageContent, { deviceIntro } from '@/components/DevicePageContent';
@@ -77,8 +78,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
   const model = getDeviceByParam(slug);
   if (model) {
-    const title = `${model.name} Repair Warkworth | Screen & Battery | NZ Tech Repairs`;
-    const description = deviceIntro(model);
+    const title = fitTitle(`${model.name} Repair Warkworth | Screen & Battery | NZ Tech Repairs`);
+    const description = fitDesc(deviceIntro(model));
     return {
       title,
       description,

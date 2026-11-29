@@ -10,10 +10,11 @@ import { site } from '@/lib/site';
 export const metadata: Metadata = {
   title: 'About NZ Tech Repairs | Warkworth Phone & Computer Repair Shop',
   description:
-    'Meet NZ Tech Repairs — Warkworth’s trusted local team for fast phone, computer and TV repairs. Years of experience, quality parts and a 3-month warranty on every job.',
+    'Meet NZ Tech Repairs — Warkworth’s local team for fast phone, computer and TV repairs. Quality parts and a 3-month warranty on every job.',
   keywords: ['nz tech repairs', 'about us', 'warkworth repair shop', 'local phone repair warkworth'],
   alternates: { canonical: '/about' },
   openGraph: {
+    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'NZ Tech Repairs — phone & computer repair in Warkworth' }],
     title: 'About NZ Tech Repairs | Warkworth',
     description: 'Warkworth’s trusted local repair specialists for phones, computers, TVs and more.',
     url: `${site.url}/about`,

@@ -26,7 +26,7 @@
   margin-bottom: 30px;
 }
 
-.breadcrumb a { color: rgba(255, 255, 255, 0.62); }
+.breadcrumb a { color: rgba(255, 255, 255, 0.62); display: inline-block; padding: 8px 0; }
 .breadcrumb a:hover { color: var(--accent); }
 .breadcrumb .sep { color: rgba(255, 255, 255, 0.32); }
 .breadcrumb .current { color: var(--accent); }
