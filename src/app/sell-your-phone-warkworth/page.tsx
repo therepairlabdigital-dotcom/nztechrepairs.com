@@ -36,7 +36,7 @@ const faqs = [
 export const metadata: Metadata = {
   title: 'Sell Your Phone Warkworth | Cash for Phones & iPads',
   description:
-    'Sell your old or damaged phone in Warkworth. We buy iPhones, Samsungs, Pixels and iPads — cracked screens considered — assessed in front of you and paid on the spot.',
+    'Sell your old or damaged phone in Warkworth. We buy iPhones, Samsungs, Pixels and iPads, cracked or not, assessed in front of you and paid on the spot.',
   keywords: ['sell my phone warkworth', 'cash for phones nz', 'sell iphone warkworth', 'sell broken phone', 'phone buyback rodney'],
   alternates: { canonical: '/sell-your-phone-warkworth' },
   openGraph: {

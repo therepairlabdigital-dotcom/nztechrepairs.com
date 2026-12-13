@@ -8,7 +8,7 @@ import Testimonials from '@/components/Testimonials';
 import { site } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'About NZ Tech Repairs | Warkworth Phone & Computer Repair Shop',
+  title: 'About NZ Tech Repairs | Warkworth Phone & Computer Repair',
   description:
     'Meet NZ Tech Repairs — Warkworth’s local team for fast phone, computer and TV repairs. Quality parts and a 3-month warranty on every job.',
   keywords: ['nz tech repairs', 'about us', 'warkworth repair shop', 'local phone repair warkworth'],
