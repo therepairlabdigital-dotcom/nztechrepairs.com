@@ -80,7 +80,7 @@ export default function Footer() {
 
           {/* Services */}
           <div className={styles.widget}>
-            <h4 className={styles.widgetTitle}>Our Services</h4>
+            <h2 className={styles.widgetTitle}>Our Services</h2>
             <ul className={styles.linkList}>
               {SERVICE_LINKS.map((s) => (
                 <li key={s.href}><Link href={s.href}>{s.label}</Link></li>
@@ -90,7 +90,7 @@ export default function Footer() {
 
           {/* Company */}
           <div className={styles.widget}>
-            <h4 className={styles.widgetTitle}>Company</h4>
+            <h2 className={styles.widgetTitle}>Company</h2>
             <ul className={styles.linkList}>
               {COMPANY_LINKS.map((c) => (
                 <li key={c.href}><Link href={c.href}>{c.label}</Link></li>
@@ -100,7 +100,7 @@ export default function Footer() {
 
           {/* More */}
           <div className={styles.widget}>
-            <h4 className={styles.widgetTitle}>More</h4>
+            <h2 className={styles.widgetTitle}>More</h2>
             <ul className={styles.linkList}>
               {MORE_LINKS.map((m) => (
                 <li key={m.href}><Link href={m.href}>{m.label}</Link></li>
@@ -110,7 +110,7 @@ export default function Footer() {
 
           {/* Payment + Social */}
           <div className={styles.widget}>
-            <h4 className={styles.widgetTitle}>Payment Methods</h4>
+            <h2 className={styles.widgetTitle}>Payment Methods</h2>
             <div className={styles.paymentMethods}>
               <Image src="/images/original/after-pay.png" alt="Afterpay" width={144} height={50} />
               <Image src="/images/original/zip-pay.png" alt="Zip Pay" width={144} height={50} />
@@ -136,7 +136,7 @@ export default function Footer() {
         </div>
 
         <div className={styles.areasStrip}>
-          <h4 className={styles.widgetTitle}>Areas We Serve</h4>
+          <h2 className={styles.widgetTitle}>Areas We Serve</h2>
           <ul className={styles.areasList}>
             {AREA_LINKS.map((key) => (
               <li key={key}><Link href={`/phone-repair-${key}`}>{AREA_LABEL[key]}</Link></li>
