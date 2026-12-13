@@ -57,7 +57,8 @@ export default function Ps5RepairPage() {
       title={<>PS5 repair, <em>done properly</em></>}
       lede="No picture, roaring fans, a disc drive that will not take a game, or a controller that drifts on its own. We repair the PlayStation 5 at board level in Warkworth — including the HDMI port work most shops will not touch."
       image="/images/lab/console-repair.webp"
-      imageAlt="A PlayStation 5 opened up for repair at NZ Tech Repairs Warkworth"
+      imageAlt="A PlayStation 5 and DualSense controller in for repair at NZ Tech Repairs Warkworth"
+      imagePosition="center 85%"
       crumbs={[{ name: 'Home', href: '/' }, { name: 'PS5 Repair' }]}
       stats={[
         { value: 'Board-level', label: 'Micro-soldering' },

@@ -305,8 +305,13 @@
 
 .hubGrid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  /* auto-fit collapses unused tracks, so a 2-service category fills the row instead of leaving a blank third column */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(300px, calc((100% - 40px) / 3))), 1fr));
   gap: 20px;
+}
+@media (min-width: 1101px) {
+  /* a lone card on the last row of a 3-across grid spans the row */
+  .hubGrid > :last-child:nth-child(3n + 1):not(:first-child) { grid-column: 1 / -1; }
 }
 
 .hubCard {
@@ -335,14 +340,12 @@
   .heroMedia { max-width: 420px; }
   .trustInner { grid-template-columns: repeat(2, 1fr); gap: 28px 16px; }
   .relatedGrid { grid-template-columns: 1fr; }
-  .hubGrid { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 600px) {
   .hero { padding: 120px 0 56px; }
   .hubHero { padding: 120px 0 0; }
   .fixesGrid { grid-template-columns: 1fr; }
-  .hubGrid { grid-template-columns: 1fr; }
   .actions .btn { flex: 1; }
 }
 

@@ -6,7 +6,7 @@ import Footer from '@/components/Footer';
 import JsonLd from '@/components/JsonLd';
 import HeroBackdrop from '@/components/HeroBackdrop';
 import { CheckList, Crumbs, FaqList, FinalCta, TrustBand } from '@/components/LocalBits';
-import { ageNote, compareModels, deviceRepairs, lineupPeers, relatedModels, tierFaq, type DeviceModel } from '@/lib/devices';
+import { ageNote, compareNotes, sizeLabel, deviceRepairs, lineupPeers, relatedModels, tierFaq, type DeviceModel } from '@/lib/devices';
 import { deviceImage } from '@/lib/imagery';
 import { deviceSchema, faqSchema } from '@/lib/schema';
 import { site } from '@/lib/site';
@@ -144,14 +144,36 @@ export default function DevicePageContent({ model }: { model: DeviceModel }) {
                   : `The ${model.name} was the only iPhone in its release window, so here is how it compares with the models either side of it.`}
               </p>
             </div>
-            <div className={styles.cardGrid3}>
-              {peers.map((peer) => (
-                <article key={peer.slug} className={styles.infoCard}>
-                  <h3>vs <Link href={peer.href}>{peer.name}</Link></h3>
-                  {compareModels(model, peer).map((line, i) => <p key={line} style={i ? { marginTop: 10 } : undefined}>{line}</p>)}
-                </article>
-              ))}
+            <div className={styles.tableWrap}>
+              <table className={styles.compareTable}>
+                <thead>
+                  <tr>
+                    <th scope="col">Model</th>
+                    {!sameYear && <th scope="col">Released</th>}
+                    <th scope="col">Screen</th>
+                    <th scope="col">Unlock</th>
+                    <th scope="col">Charging</th>
+                    <th scope="col">Back</th>
+                    <th scope="col">Size</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[model, ...peers].map((m) => (
+                    <tr key={m.slug} className={m === model ? styles.compareCurrent : undefined}>
+                      <th scope="row">{m === model ? m.name : <Link href={m.href}>{m.name}</Link>}</th>
+                      {!sameYear && <td>{m.year}</td>}
+                      <td>{m.display}</td>
+                      <td>{m.biometric}</td>
+                      <td>{m.connector}</td>
+                      <td>{m.glassBack ? 'Glass' : 'Aluminium'}</td>
+                      <td>{sizeLabel(m)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
+            <h3 className={styles.compareSub}>What that means for the repair</h3>
+            <CheckList items={compareNotes(model, peers)} />
           </div>
         </section>
 

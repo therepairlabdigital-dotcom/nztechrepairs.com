@@ -320,44 +320,31 @@ export function lineupPeers(model: DeviceModel): DeviceModel[] {
   return [older, newer].filter((m): m is DeviceModel => Boolean(m));
 }
 
-/** Concrete hardware differences between two models, phrased from `model`'s side. */
-export function compareModels(model: DeviceModel, other: DeviceModel): string[] {
+const SIZE_LABEL = ['Compact', 'Standard', 'Large'];
+/** Size class shown in the line-up table. */
+export const sizeLabel = (m: DeviceModel) => SIZE_LABEL[SIZE[tierOf(m)]];
+
+/**
+ * What the differences across a line-up mean for a repair — one line per kind of
+ * difference, so a page with several peers never repeats itself.
+ */
+export function compareNotes(model: DeviceModel, peers: DeviceModel[]): string[] {
+  const all = [model, ...peers];
+  const differs = (k: keyof DeviceModel) => new Set(all.map((m) => m[k])).size > 1;
   const out: string[] = [];
-  const a = model.name;
-  const b = other.name;
-  if (model.display !== other.display)
-    out.push(`${a} has an ${model.display} screen; the ${b} uses ${other.display}, so the replacement panels are different parts at different prices.`);
-  if (model.biometric !== other.biometric)
-    out.push(`${a} unlocks with ${model.biometric}, the ${b} with ${other.biometric} — which changes what has to be preserved during a screen repair.`);
-  if (model.connector !== other.connector)
-    out.push(`${a} charges over ${model.connector}, the ${b} over ${other.connector}.`);
-  if (model.glassBack !== other.glassBack)
-    out.push(
-      model.glassBack
-        ? `${a} has a glass back (wireless charging, and back-glass repair is possible); the ${b} is aluminium-backed.`
-        : `${a} has an aluminium back, so there is no back-glass repair; the ${b} has a glass back.`,
-    );
-  const sa = SIZE[tierOf(model)];
-  const sb = SIZE[tierOf(other)];
-  if (sa !== sb) {
-    // The Air trades battery for thinness, so only the panel size comparison holds for it.
-    const parts = tierOf(model) === 'Air' || tierOf(other) === 'Air' ? 'panel' : 'panel and battery';
-    out.push(
-      sa < sb
-        ? `${a} is the smaller phone — a smaller ${parts} than the ${b}.`
-        : `${a} is the larger phone — a bigger, costlier ${parts} than the ${b}.`,
-    );
-  }
-  if (isPro(model) !== isPro(other) && model.year >= 2019)
-    out.push(
-      isPro(model)
-        ? `As a Pro, the ${a} carries the triple rear camera array under its own cover glass, which the ${b} does not.`
-        : `The ${b} is a Pro with a triple rear camera array; the ${a} has the simpler dual or single camera setup.`,
-    );
-  if (!out.length)
-    out.push(
-      `${a} and ${b} share the same core hardware (${model.display}, ${model.biometric}, ${model.connector}), but their screens and batteries are not interchangeable — tell us the exact model when you call so we quote the right part.`,
-    );
+  if (differs('display'))
+    out.push('LCD and OLED screens are different parts at different prices, so the screen type decides the quote.');
+  if (differs('biometric'))
+    out.push('Touch ID and Face ID models need different parts preserved during a screen repair — tell us which one you have.');
+  if (differs('connector'))
+    out.push('Lightning and USB-C phones use different charging-port parts.');
+  if (differs('glassBack'))
+    out.push('Only the glass-backed models can have a back-glass repair; aluminium backs cannot.');
+  if (new Set(all.map((m) => SIZE[tierOf(m)])).size > 1)
+    out.push('Larger phones take a bigger, costlier panel and battery than the smaller models.');
+  if (model.year >= 2019 && new Set(all.map(isPro)).size > 1)
+    out.push('Pro models carry the triple rear camera array under their own cover glass, which the standard models do not.');
+  out.push(`Even where the hardware matches, screens and batteries are not interchangeable between models — tell us the exact model when you call so we quote the right part.`);
   return out;
 }
 

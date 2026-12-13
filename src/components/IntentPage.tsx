@@ -16,6 +16,8 @@ export type IntentPageProps = {
   lede: string;
   image: string;
   imageAlt: string;
+  /** CSS object-position for the hero photo, e.g. 'center 80%'. */
+  imagePosition?: string;
   crumbs: Array<{ name: string; href?: string }>;
   stats?: Array<{ value: string; label: string }>;
   primaryCta?: { label: string; href: string };
@@ -66,7 +68,7 @@ function DefaultAside() {
 
 export default function IntentPage(props: IntentPageProps) {
   const {
-    badge, title, lede, image, imageAlt, crumbs, stats, primaryCta,
+    badge, title, lede, image, imageAlt, imagePosition, crumbs, stats, primaryCta,
     bodyTitle, body, note, checkTitle, checks, aside,
     cardsTitle, cardsIntro, cards, stepsTitle, steps, faqs, chips,
     ctaTitle, ctaText, schema, showTrustBand = true, form,
@@ -101,7 +103,7 @@ export default function IntentPage(props: IntentPageProps) {
               <div className={styles.heroMedia}>
                   <div className={styles.heroFrame}>
                   <Image src={image} alt={imageAlt} fill sizes="(max-width: 980px) 100vw, 40vw"
-                    priority style={{ objectFit: 'cover' }} />
+                    priority style={{ objectFit: 'cover', objectPosition: imagePosition }} />
                 </div>
               </div>
             </div>
