@@ -137,7 +137,7 @@ export default function LocationPageContent({ location }: { location: Location }
                   className={styles.tile}
                 >
                   <span className={styles.tileIc}><ServiceIcon name={service.icon} size={22} /></span>
-                  <span>{service.name} in {location.name}</span>
+                  <span>{service.name}</span>
                 </Link>
               ))}
             </div>

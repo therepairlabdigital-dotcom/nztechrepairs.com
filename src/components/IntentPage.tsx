@@ -38,6 +38,8 @@ export type IntentPageProps = {
   ctaText: string;
   schema: object | object[];
   showTrustBand?: boolean;
+  /** Rendered straight after the hero, e.g. the quote form on /book-a-repair. */
+  form?: React.ReactNode;
 };
 
 function DefaultAside() {
@@ -67,7 +69,7 @@ export default function IntentPage(props: IntentPageProps) {
     badge, title, lede, image, imageAlt, crumbs, stats, primaryCta,
     bodyTitle, body, note, checkTitle, checks, aside,
     cardsTitle, cardsIntro, cards, stepsTitle, steps, faqs, chips,
-    ctaTitle, ctaText, schema, showTrustBand = true,
+    ctaTitle, ctaText, schema, showTrustBand = true, form,
   } = props;
 
   return (
@@ -105,6 +107,12 @@ export default function IntentPage(props: IntentPageProps) {
             </div>
           </div>
         </section>
+
+        {form ? (
+          <section id="quote" className="section" style={{ scrollMarginTop: 90 }}>
+            <div className="container">{form}</div>
+          </section>
+        ) : null}
 
         <section className="section">
           <div className="container">

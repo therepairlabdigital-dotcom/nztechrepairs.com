@@ -133,7 +133,9 @@
 }
 
 @media (max-width: 520px) {
-  .top { grid-template-columns: 1fr; }
+  .top { grid-template-columns: 1fr 1fr; gap: 28px 18px; }
+  .widget:last-child { grid-column: 1 / -1; }
+  .paymentMethods { flex-wrap: wrap; }
   .bottom { justify-content: center; }
 }
 

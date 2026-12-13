@@ -62,7 +62,7 @@ export default function ServicesHub() {
                       <span className={styles.ic}><ServiceIcon name={s.icon} size={26} /></span>
                       <h3>{s.name}</h3>
                       <p>{s.tagline}</p>
-                      <span className="more">Learn more →</span>
+                      <span className={styles.more}>Learn more →</span>
                     </Link>
                   ))}
                 </div>

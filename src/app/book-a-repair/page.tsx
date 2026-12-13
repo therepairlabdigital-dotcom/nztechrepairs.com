@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import IntentPage from '@/components/IntentPage';
+import ContactForm from '@/components/ContactForm';
+import contactStyles from '@/components/Contact.module.css';
 import { BookIcon, ClockIcon, ShieldIcon, ToolIcon } from '@/components/Icons';
 import { servicePageSchema } from '@/lib/schema';
 import { site } from '@/lib/site';
@@ -64,7 +66,7 @@ export default function BookARepairPage() {
         { value: '~30 min', label: 'Most repairs' },
         { value: 'Free', label: 'Assessment' },
       ]}
-      primaryCta={{ label: 'Send us the details', href: '/contact' }}
+      primaryCta={{ label: 'Request a quote', href: '#quote' }}
       bodyTitle={<>The fastest way to <em>get it fixed</em></>}
       body={[
         'Most repairs do not need a booking at all. Walk in during opening hours, we look at it while you wait, and screens and batteries are usually back in your hand inside half an hour.',
@@ -88,13 +90,22 @@ export default function BookARepairPage() {
         { title: 'Fixed quote', text: 'A clear price before any work starts. If it is not worth repairing, we will tell you that instead.' },
         { title: 'Repaired and tested', text: 'Most repairs are done while you wait, fully tested, and covered by our 3-month warranty.' },
       ]}
-      cardsTitle={<>Three ways to <em>get to us</em></>}
+      cardsTitle={<>Four ways to <em>get to us</em></>}
       cards={[
         { icon: <ClockIcon />, title: 'Walk in', text: 'No appointment, no queue system. Monday to Friday 9am–6pm, Saturday and Sunday 10am–5pm.' },
         { icon: <BookIcon />, title: 'Call ahead', text: `Ring ${site.phone} with your model and we will confirm the part is here before you drive in. Recommended if you are more than twenty minutes away.` },
         { icon: <ToolIcon />, title: 'Drop and collect', text: 'Leave it with us and get on with your day. We call once it is assessed, and again when it is ready.' },
         { icon: <ShieldIcon />, title: 'Or post it in', text: 'Too far to drive? Our mail-in service covers all of New Zealand with the same warranty.' },
       ]}
+      form={
+        <div className={contactStyles.formCol} style={{ maxWidth: 760, margin: '0 auto' }}>
+          <h2 className={contactStyles.formTitle}>Request a Free Quote</h2>
+          <p className={contactStyles.formSubtitle}>
+            Tell us your model and what is wrong, and we will get back to you with a no-obligation quote.
+          </p>
+          <ContactForm />
+        </div>
+      }
       faqs={faqs}
       chips={{
         title: 'Popular repairs',

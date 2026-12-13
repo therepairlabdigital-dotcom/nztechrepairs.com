@@ -428,5 +428,25 @@
   .serviceList li { font-size: 16.5px; }
   .statRow { grid-template-columns: 1fr; }
   .finalCta { padding: 44px 26px 48px; border-radius: 28px; }
-  .heroActions > * { min-width: 100%; }
+  .heroActions > * { min-width: 0; flex: 1 1 0; }
+  /* Phones: the home page ran to ~19,700px. Drop decorative imagery and stack
+     less: the content and every link stay, only the repetition goes. */
+  .heroPhone, .circleImage, .stepMedia, .serviceMedia { display: none; }
+  .serviceGrid { margin-top: 36px; gap: 16px; }
+  .serviceList { margin-top: 18px; gap: 10px; }
+  .serviceList li { font-size: 15.5px; }
+  .serviceHead h3 { font-size: 1.25rem; }
+  .steps { margin-top: 36px; gap: 14px; }
+  .stepBody { padding: 24px 22px 26px; }
+  .stepBody h3 { margin-top: 14px; font-size: 1.25rem; }
+  .stepBody p { margin-top: 10px; font-size: 16px; line-height: 1.65; }
+  .statRow { grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 32px; }
+  .statCard strong { font-size: 24px; }
+  .statCard span { font-size: 13px; margin-top: 8px; }
+  .featureGrid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .featureCard { padding: 18px 16px; }
+  .featureCard h3 { font-size: 1.1rem; }
+  .statCard { padding: 16px 8px; }
+  .whyLead { font-size: 18px; margin-top: 24px; }
+  .whyParas p { font-size: 16.5px; }
 }

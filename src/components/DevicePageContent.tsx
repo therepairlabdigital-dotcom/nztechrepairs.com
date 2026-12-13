@@ -202,7 +202,7 @@ export default function DevicePageContent({ model }: { model: DeviceModel }) {
         </section>
 
         <FinalCta
-          title={`Get your ${model.name} fixed today`}
+          title={`Get your ${model.name.replace(" ", "\u00a0")} fixed today`}
           text="Walk in during opening hours or call ahead so we can have the part ready. Free assessment, honest quote, no obligation."
         />
       </main>

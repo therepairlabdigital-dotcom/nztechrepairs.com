@@ -96,9 +96,9 @@ export function TrustBand() {
   return (
     <section className={`section ${styles.bandAlt}`} style={{ paddingTop: 56, paddingBottom: 56 }}>
       <div className="container">
-        <div className={styles.cardGrid}>
+        <div className={styles.trustGrid}>
           {items.map((item) => (
-            <div key={item.title} className={styles.infoCard} style={{ padding: '26px 24px' }}>
+            <div key={item.title} className={styles.infoCard} style={{ padding: '22px 20px' }}>
               <span className={styles.ic} style={{ width: 44, height: 44, marginBottom: 14 }}>{item.icon}</span>
               <h3 style={{ fontSize: '1.05rem', marginBottom: 6 }}>{item.title}</h3>
               <p style={{ fontSize: 14.5, margin: 0 }}>{item.text}</p>

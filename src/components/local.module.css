@@ -372,7 +372,7 @@
   padding: 11px 20px;
   border-radius: 999px;
   border: 1px solid rgba(255, 210, 30, 0.35);
-  color: var(--text-muted);
+  color: var(--text);
   font-size: 15.5px;
   transition: border-color 0.2s ease, color 0.2s ease;
 }
@@ -534,4 +534,14 @@
   .infoCard { padding: 30px 26px 26px; }
   .faq { padding: 2px 22px; }
   .faq summary { font-size: 16.5px; padding: 20px 0; }
+  /* Phones: two compact tiles per row instead of 15 full-width rows. */
+  .tileGrid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tile { flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px; font-size: 15px; line-height: 1.3; }
+  .tile .tileIc { width: 40px; height: 40px; border-radius: 12px; }
+  .chip { padding: 9px 15px; font-size: 14.5px; }
+  .chips { gap: 8px; }
 }
+
+/* Four trust facts: one row of four on desktop, 2x2 on phones (was 3 + an orphan). */
+.trustGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+@media (max-width: 900px) { .trustGrid { grid-template-columns: 1fr 1fr; gap: 12px; } }

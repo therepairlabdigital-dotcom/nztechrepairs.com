@@ -213,7 +213,7 @@ export default async function ServicePage({ params }: Params) {
                 {matrixForService(s.slug).map((m) => (
                   <Link key={m.slug} href={m.href} className={localStyles.chip}>
                     <PinIcon size={15} />
-                    {s.shortName} in {m.suburb}
+                    {m.suburb}
                   </Link>
                 ))}
               </div>
@@ -232,7 +232,7 @@ export default async function ServicePage({ params }: Params) {
                     <span className={styles.ic}><ServiceIcon name={r.icon} size={24} /></span>
                     <strong>{r.name}</strong>
                     <span>{r.tagline}</span>
-                    <span className="more">Learn more →</span>
+                    <span className={styles.more}>Learn more →</span>
                   </Link>
                 ))}
               </div>
