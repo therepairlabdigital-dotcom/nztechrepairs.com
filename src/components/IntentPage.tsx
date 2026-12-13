@@ -142,7 +142,8 @@ export default function IntentPage(props: IntentPageProps) {
                 <h2 className={styles.blockTitle} style={{ marginBottom: 0 }}>{cardsTitle}</h2>
                 {cardsIntro && <p>{cardsIntro}</p>}
               </div>
-              <div className={styles.cardGrid}>
+              {/* Four cards: 4 across / 2x2 instead of 3 + an orphan. */}
+              <div className={cards.length === 4 ? styles.cardGrid4 : styles.cardGrid}>
                 {cards.map((card) => (
                   <article key={card.title} className={styles.infoCard}>
                     {card.icon && <span className={styles.ic}>{card.icon}</span>}

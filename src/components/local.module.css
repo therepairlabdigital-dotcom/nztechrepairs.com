@@ -545,3 +545,7 @@
 /* Four trust facts: one row of four on desktop, 2x2 on phones (was 3 + an orphan). */
 .trustGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
 @media (max-width: 900px) { .trustGrid { grid-template-columns: 1fr 1fr; gap: 12px; } }
+
+.cardGrid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+@media (max-width: 1100px) { .cardGrid4 { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .cardGrid4 { grid-template-columns: 1fr; gap: 14px; } }
