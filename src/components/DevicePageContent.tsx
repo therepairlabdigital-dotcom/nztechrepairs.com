@@ -8,7 +8,7 @@ import HeroBackdrop from '@/components/HeroBackdrop';
 import { CheckList, Crumbs, FaqList, FinalCta, TrustBand } from '@/components/LocalBits';
 import { ageNote, compareModels, deviceRepairs, lineupPeers, relatedModels, tierFaq, type DeviceModel } from '@/lib/devices';
 import { deviceImage } from '@/lib/imagery';
-import { deviceSchema } from '@/lib/schema';
+import { deviceSchema, faqSchema } from '@/lib/schema';
 import { site } from '@/lib/site';
 import styles from './local.module.css';
 
@@ -208,6 +208,7 @@ export default function DevicePageContent({ model }: { model: DeviceModel }) {
       </main>
       <Footer />
       <JsonLd schema={deviceSchema(model, deviceIntro(model))} />
+      <JsonLd schema={faqSchema(faqs)} />
     </>
   );
 }

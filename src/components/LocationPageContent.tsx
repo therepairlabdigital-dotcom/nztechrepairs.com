@@ -7,15 +7,35 @@ import ServiceIcon from '@/components/ServiceIcon';
 import JsonLd from '@/components/JsonLd';
 import HeroBackdrop from '@/components/HeroBackdrop';
 import { PinIcon } from '@/components/Icons';
-import { Crumbs, FinalCta, RepairSteps, TravelCard, TrustBand } from '@/components/LocalBits';
+import { Crumbs, FaqList, FinalCta, RepairSteps, TravelCard, TrustBand } from '@/components/LocalBits';
 import { LOCATION_IMAGE } from '@/lib/imagery';
 import { getLocationByKey, HOME_KEY, type Location } from '@/lib/locations';
 import { services, servicePath } from '@/lib/services';
-import { locationSchema } from '@/lib/schema';
+import { faqSchema, locationSchema } from '@/lib/schema';
 import { site } from '@/lib/site';
 import styles from './local.module.css';
 
 export default function LocationPageContent({ location }: { location: Location }) {
+  // Built from this town's own route, parking and local note, so each town page
+  // answers different questions instead of repeating a sitewide FAQ.
+  const faqs = [
+    {
+      q: `Where is the nearest phone repair shop to ${location.name}?`,
+      a:
+        location.key === HOME_KEY
+          ? `NZ Tech Repairs is at ${site.address.full}, ${location.driveTime}. ${location.travel}`
+          : `NZ Tech Repairs is at ${site.address.full}, ${location.driveTime} from ${location.name}. ${location.travel}`,
+    },
+    { q: `Where do I park when I come from ${location.name}?`, a: location.parking },
+    {
+      q: `Can I get my phone fixed the same day from ${location.name}?`,
+      a: `Yes. Most phone screens and batteries are done in about 30 minutes while you wait. Ring ${site.phone} with your model before you drive in and we will confirm the part is in stock. ${location.localNote}`,
+    },
+    {
+      q: 'What warranty do repairs come with?',
+      a: 'Every repair carries a 3-month warranty on the part and the workmanship. Assessment is free, and if we cannot fix it you do not pay.',
+    },
+  ];
   const nearby = location.nearby.map(getLocationByKey).filter((x): x is Location => Boolean(x));
   const isHome = location.key === HOME_KEY;
 
@@ -144,6 +164,20 @@ export default function LocationPageContent({ location }: { location: Location }
           </section>
         )}
 
+        <section className="section">
+          <div className="container">
+            <div className={styles.headCentre}>
+              <span className="eyebrow">FAQ</span>
+              <h2 className={styles.blockTitle} style={{ marginBottom: 0 }}>
+                Repairs for {location.name}: your questions answered
+              </h2>
+            </div>
+            <div style={{ display: 'flex', justifyContent: 'center' }}>
+              <FaqList faqs={faqs} />
+            </div>
+          </div>
+        </section>
+
         <FinalCta
           title={`Need a repair in ${location.name}?`}
           text={`Call us before you drive in and we will confirm we have your part on the shelf. ${location.driveTime.charAt(0).toUpperCase() + location.driveTime.slice(1)} from Fairwater Road, Warkworth.`}
@@ -151,6 +185,7 @@ export default function LocationPageContent({ location }: { location: Location }
       </main>
       <Footer />
       <JsonLd schema={locationSchema(location)} />
+      <JsonLd schema={faqSchema(faqs)} />
     </>
   );
 }

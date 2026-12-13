@@ -43,7 +43,7 @@ const jsonLd = [
       opens: h.opens,
       closes: h.closes,
     })),
-    sameAs: [site.social.facebook, site.social.instagram, site.social.youtube],
+    sameAs: [site.social.facebook],
   },
   {
     '@context': 'https://schema.org',

@@ -27,8 +27,6 @@ export const site = {
   areasServed: ['Warkworth', 'Matakana', 'Snells Beach', 'Algies Bay', 'Wellsford', 'Puhoi', 'Mahurangi', 'Rodney'],
   social: {
     facebook: 'https://www.facebook.com/profile.php?id=61560878084984',
-    instagram: 'https://instagram.com',
-    youtube: 'https://youtube.com',
   },
   mapsQuery: '8/9+Fairwater+Rd,+Warkworth+0910,+New+Zealand',
 } as const;
