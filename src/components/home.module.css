@@ -147,9 +147,7 @@
 .guarantee h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: 6px; }
 .guarantee p { font-size: 15.5px; line-height: 1.72; color: rgba(255, 255, 255, 0.75); }
 
-/* ---------- Why intro ---------- */
-
-.whyIntro { padding: 110px 0 80px; }
+/* ---------- Headings ---------- */
 
 .centreHead { max-width: 860px; margin: 0 auto; text-align: center; }
 
@@ -161,40 +159,6 @@
 }
 
 .bigTitle .block { display: block; padding-top: 16px; font-weight: 600; color: var(--accent); }
-
-.whyIntroGrid {
-  margin-top: 76px;
-  display: grid;
-  grid-template-columns: 1fr 360px;
-  gap: 52px;
-  align-items: center;
-}
-
-.whyLabel {
-  font-family: var(--font-heading);
-  font-size: 1.25rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--accent);
-  margin-bottom: 24px;
-}
-
-.whyBody { max-width: 850px; display: grid; gap: 26px; }
-.whyBody p { font-size: 21px; line-height: 1.95; color: var(--text-body); }
-
-.circleImage {
-  width: 360px;
-  height: 360px;
-  max-width: 100%;
-  margin: 0 auto;
-  border-radius: 50%;
-  overflow: hidden;
-  background: var(--bg-2);
-  border: 1px solid var(--accent-line);
-}
-
-.circleImage img { width: 100%; height: 100%; object-fit: cover; object-position: right; }
 
 /* ---------- Service grid ---------- */
 
@@ -411,7 +375,6 @@
 @media (max-width: 1024px) {
   .heroGrid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .heroPhone { max-width: 260px; }
-  .whyIntroGrid { grid-template-columns: minmax(0, 1fr); gap: 44px; }
   .whyGrid { grid-template-columns: minmax(0, 1fr); gap: 44px; }
   .step { grid-template-columns: minmax(0, 1fr); }
   .stepReverse .stepMedia { order: 0; }
@@ -421,9 +384,7 @@
 
 @media (max-width: 600px) {
   .hero { padding: 118px 0 64px; }
-  .whyIntro { padding: 72px 0 56px; }
   .subtitle { font-size: 18px; }
-  .whyBody p { font-size: 18px; line-height: 1.85; }
   .serviceBody { padding: 26px 24px 28px; }
   .serviceList li { font-size: 16.5px; }
   .statRow { grid-template-columns: 1fr; }
@@ -431,7 +392,7 @@
   .heroActions > * { min-width: 0; flex: 1 1 0; }
   /* Phones: the home page ran to ~19,700px. Drop decorative imagery and stack
      less: the content and every link stay, only the repetition goes. */
-  .heroPhone, .circleImage, .stepMedia, .serviceMedia { display: none; }
+  .heroPhone, .stepMedia, .serviceMedia { display: none; }
   .serviceGrid { margin-top: 36px; gap: 16px; }
   .serviceList { margin-top: 18px; gap: 10px; }
   .serviceList li { font-size: 15.5px; }

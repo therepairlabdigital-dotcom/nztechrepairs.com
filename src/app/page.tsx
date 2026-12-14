@@ -8,7 +8,6 @@ import {
   FinalCTA,
   Guarantees,
   HomeHero,
-  HomeWhyIntro,
   RepairProcess,
   ServiceGrid,
   WhyChooseUsSection,
@@ -61,7 +60,6 @@ export default function Home() {
       <main>
         <HomeHero />
         <Guarantees />
-        <HomeWhyIntro />
         <ServiceGrid />
         <RepairProcess />
         <WhyChooseUsSection />

@@ -101,49 +101,6 @@ export function Guarantees() {
   );
 }
 
-/* ---------------- Why intro ---------------- */
-
-export function HomeWhyIntro() {
-  return (
-    <section className={styles.whyIntro}>
-      <div className="container">
-        <div className={styles.centreHead}>
-          <h2 className={styles.bigTitle}>
-            Why Warkworth Chooses
-            <span className={styles.block}>NZ Tech Repairs</span>
-          </h2>
-        </div>
-
-        <div className={styles.whyIntroGrid}>
-          <div>
-            <p className={styles.whyLabel}>Why choose us</p>
-            <div className={styles.whyBody}>
-              <p>
-                When your device stops working, you need someone you can trust to tell you the truth about it.
-                NZ Tech Repairs provides professional, honest and fast repairs for families, tradespeople and small
-                businesses across Warkworth and the wider Rodney district.
-              </p>
-              <p>
-                We focus on accurate diagnosis, quality parts and repairs that last, which helps people avoid
-                replacing a device that did not need replacing. Whether it is a cracked phone screen, a laptop that
-                will not boot or a TV with no picture, we can help.
-              </p>
-            </div>
-            <div className={styles.heroActions}>
-              <a href={site.phoneHref} className="btn"><PhoneIcon size={18} />Call Now</a>
-              <Link href="/contact" className="btn btn-outline">Get a Free Quote</Link>
-            </div>
-          </div>
-
-          <div className={styles.circleImage}>
-            <Image src="/images/lab/about-devices.webp" alt="A technician repairing a device at NZ Tech Repairs" width={520} height={520} />
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 /* ---------------- Service grid ---------------- */
 
 export function ServiceGrid() {
@@ -234,17 +191,19 @@ export function WhyChooseUsSection() {
       <div className={`container ${styles.whyGrid}`}>
         <div>
           <h2 className={styles.bigTitle}>
-            Rodney&rsquo;s Trusted
-            <span className={styles.block}>Device Repair Shop</span>
+            Why Warkworth Chooses{' '}
+            <span className={styles.block}>NZ Tech Repairs</span>
           </h2>
           <p className={styles.whyLead}>
-            NZ Tech Repairs is Warkworth&rsquo;s local workshop for fast, reliable device repair. We combine real
-            technical knowledge with genuine care for every customer who walks through the door.
+            When your device stops working, you need someone who will tell you the truth about it. NZ Tech Repairs
+            is Warkworth&rsquo;s local workshop for honest, fast repairs — for families, tradespeople and small
+            businesses across the wider Rodney district.
           </p>
           <div className={styles.whyParas}>
             <p>
-              From cracked screens and tired batteries to laptop faults, TV problems, data recovery and unlocking,
-              our Fairwater Road team handles repairs with clear communication from start to finish.
+              From cracked screens and tired batteries to laptops that will not boot, TVs with no picture, data
+              recovery and unlocking, our Fairwater Road team handles repairs with clear communication from start
+              to finish — and tells you when a device does not need replacing.
             </p>
             <p>
               Every device is checked properly before any work begins, so you understand the options, the expected
